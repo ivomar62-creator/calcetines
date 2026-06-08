@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Tallas y Colores - Calcetines para Hombre</title>
+    <!-- Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados sutiles */
+        .color-btn {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+        .color-btn.active {
+            border: 4px solid #3b82f6; /* Azul de Tailwind */
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            transform: scale(1.1);
+        }
+        .size-btn {
+            transition: all 0.2s;
+        }
+        .size-btn.active {
+            background-color: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+        
+        /* Animación de desvanecimiento para los datos */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Encabezado -->
+        <div class="bg-slate-900 text-white p-6 text-center">
+            <h1 class="text-3xl font-bold">Catálogo de Calcetines para Hombre</h1>
+            <p class="text-slate-300 mt-2">Selecciona el color y la talla para ver las medidas</p>
+        </div>
+
+        <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+            
+            <!-- Visualizador del Calcetín (Izquierda) -->
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center bg-slate-100 p-8 rounded-xl">
+                <!-- SVG de un calcetín -->
+                <svg id="sock-svg" viewBox="0 0 100 150" class="w-48 h-auto drop-shadow-xl transition-colors duration-300" fill="#1f2937">
+                    <!-- Diseño de calcetín estilizado -->
+                    <path d="M40 10 C 40 5, 60 5, 60 10 L 60 80 C 60 90, 80 100, 85 110 C 90 120, 80 135, 65 140 C 50 145, 30 140, 25 130 C 20 120, 25 95, 40 80 Z" />
+                    <path d="M40 10 C 40 5, 60 5, 60 10 L 60 25 C 60 25, 40 25, 40 25 Z" fill="rgba(255,255,255,0.2)" /> <!-- Borde superior -->
+                    <path d="M26 128 C 30 135, 40 142, 50 143 C 35 135, 28 120, 26 128 Z" fill="rgba(0,0,0,0.1)" /> <!-- Sombra del talón -->
+                    <path d="M84 112 C 80 120, 75 130, 65 140 C 75 130, 88 125, 84 112 Z" fill="rgba(0,0,0,0.1)" /> <!-- Sombra de los dedos -->
+                </svg>
+                <div class="mt-6 text-center">
+                    <span class="text-sm text-slate-500 uppercase tracking-wide font-semibold">Color actual</span>
+                    <h3 id="color-name-display" class="text-xl font-bold mt-1">Negro Clásico</h3>
+                </div>
+            </div>
+
+            <!-- Controles y Medidas (Derecha) -->
+            <div class="w-full md:w-1/2 space-y-8">
+                
+                <!-- Selector de Color -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">1. Elige un Color</h3>
+                    <div class="flex flex-wrap gap-4" id="color-container">
+                        <!-- Botones de colores generados por JS -->
+                    </div>
+                </div>
+
+                <!-- Selector de Talla -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">2. Elige una Talla</h3>
+                    <div class="grid grid-cols-4 gap-2" id="size-container">
+                        <!-- Botones de tallas generados por JS -->
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Resultados de Medidas -->
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 fade-in" id="measurement-card">
+                    <h3 class="text-lg font-semibold text-blue-900 mb-4 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Medidas Exactas
+                    </h3>
+                    
+                    <div class="space-y-3 text-sm md:text-base">
+                        <div class="flex justify-between border-b border-blue-200 pb-2">
+                            <span class="text-slate-600 font-medium">Talla de Calzado (EU):</span>
+                            <span id="measure-eu" class="font-bold text-slate-800">39 - 42</span>
+                        </div>
+                        <div class="flex justify-between border-b border-blue-200 pb-2">
+                            <span class="text-slate-600 font-medium">Talla de Calzado (US):</span>
+                            <span id="measure-us" class="font-bold text-slate-800">6.5 - 8.5</span>
+                        </div>
+                        <div class="flex justify-between border-b border-blue-200 pb-2">
+                            <span class="text-slate-600 font-medium">Longitud del Pie:</span>
+                            <span id="measure-length" class="font-bold text-slate-800">24.5 - 26 cm</span>
+                        </div>
+                        <div class="flex justify-between pt-1">
+                            <span class="text-slate-600 font-medium">Altura de Caña (aprox):</span>
+                            <span id="measure-height" class="font-bold text-slate-800">22 cm</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Base de Datos de Calcetines ---
+
+        const colores = [
+            { id: 'negro', nombre: 'Negro Clásico', hex: '#1f2937' },
+            { id: 'marino', nombre: 'Azul Marino', hex: '#1e3a8a' },
+            { id: 'gris', nombre: 'Gris Jaspeado', hex: '#9ca3af' },
+            { id: 'blanco', nombre: 'Blanco Deportivo', hex: '#f8fafc' },
+            { id: 'rojo', nombre: 'Rojo Vino', hex: '#7f1d1d' },
+            { id: 'verde', nombre: 'Verde Bosque', hex: '#14532d' }
+        ];
+
+        const tallas = [
+            { 
+                id: 'S', 
+                nombre: 'S', 
+                zapatoEU: '35 - 38', 
+                zapatoUS: '4.5 - 6', 
+                longitudPie: '22 - 24 cm',
+                alturaCana: '20 cm' 
+            },
+            { 
+                id: 'M', 
+                nombre: 'M', 
+                zapatoEU: '39 - 42', 
+                zapatoUS: '6.5 - 8.5', 
+                longitudPie: '24.5 - 26 cm',
+                alturaCana: '22 cm'
+            },
+            { 
+                id: 'L', 
+                nombre: 'L', 
+                zapatoEU: '43 - 46', 
+                zapatoUS: '9 - 12', 
+                longitudPie: '26.5 - 29 cm',
+                alturaCana: '24 cm'
+            },
+            { 
+                id: 'XL', 
+                nombre: 'XL', 
+                zapatoEU: '47 - 50', 
+                zapatoUS: '12.5 - 15', 
+                longitudPie: '29.5 - 31 cm',
+                alturaCana: '26 cm'
+            }
+        ];
+
+        // --- Estado Inicial ---
+        let colorSeleccionado = colores[0];
+        let tallaSeleccionada = tallas[1]; // Por defecto M
+
+        // --- Elementos del DOM ---
+        const sockSvg = document.getElementById('sock-svg');
+        const colorNameDisplay = document.getElementById('color-name-display');
+        const colorContainer = document.getElementById('color-container');
+        const sizeContainer = document.getElementById('size-container');
+        
+        const measureEu = document.getElementById('measure-eu');
+        const measureUs = document.getElementById('measure-us');
+        const measureLength = document.getElementById('measure-length');
+        const measureHeight = document.getElementById('measure-height');
+        const measurementCard = document.getElementById('measurement-card');
+
+        // --- Funciones de Renderizado ---
+
+        function init() {
+            renderColorButtons();
+            renderSizeButtons();
+            updateDisplay();
+        }
+
+        function renderColorButtons() {
+            colorContainer.innerHTML = '';
+            colores.forEach(color => {
+                const btn = document.createElement('button');
+                btn.className = `color-btn w-10 h-10 rounded-full border-2 border-slate-300 focus:outline-none cursor-pointer ${colorSeleccionado.id === color.id ? 'active' : ''}`;
+                btn.style.backgroundColor = color.hex;
+                btn.title = color.nombre;
+                btn.onclick = () => selectColor(color);
+                colorContainer.appendChild(btn);
+            });
+        }
+
+        function renderSizeButtons() {
+            sizeContainer.innerHTML = '';
+            tallas.forEach(talla => {
+                const btn = document.createElement('button');
+                btn.className = `size-btn py-2 px-4 rounded-lg font-bold border-2 border-slate-300 hover:bg-slate-200 text-slate-700 focus:outline-none ${tallaSeleccionada.id === talla.id ? 'active' : ''}`;
+                btn.textContent = talla.nombre;
+                btn.onclick = () => selectSize(talla);
+                sizeContainer.appendChild(btn);
+            });
+        }
+
+        // --- Funciones de Lógica ---
+
+        function selectColor(color) {
+            colorSeleccionado = color;
+            renderColorButtons(); // Actualizar clase activa
+            updateDisplay();
+        }
+
+        function selectSize(talla) {
+            tallaSeleccionada = talla;
+            renderSizeButtons(); // Actualizar clase activa
+            
+            // Reiniciar animación
+            measurementCard.classList.remove('fade-in');
+            void measurementCard.offsetWidth; // Trigger reflow
+            measurementCard.classList.add('fade-in');
+            
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Actualizar Visual de Color
+            sockSvg.style.fill = colorSeleccionado.hex;
+            colorNameDisplay.textContent = colorSeleccionado.nombre;
+
+            // Para colores muy claros, poner un borde al SVG para que no se pierda
+            if(colorSeleccionado.id === 'blanco' || colorSeleccionado.id === 'gris') {
+                sockSvg.style.stroke = "#cbd5e1";
+                sockSvg.style.strokeWidth = "2";
+            } else {
+                sockSvg.style.stroke = "none";
+            }
+
+            // Actualizar Textos de Medidas
+            measureEu.textContent = tallaSeleccionada.zapatoEU;
+            measureUs.textContent = tallaSeleccionada.zapatoUS;
+            measureLength.textContent = tallaSeleccionada.longitudPie;
+            measureHeight.textContent = tallaSeleccionada.alturaCana;
+        }
+
+        // --- Iniciar Aplicación ---
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
